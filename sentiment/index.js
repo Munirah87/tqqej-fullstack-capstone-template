@@ -23,7 +23,7 @@ app.post('/sentiment', (req, res) => {
     const analyzer = new Analyzer('English', stemmer, 'afinn');
 
     try {
-        const analysisResult = analyzer.getSentiment(sentence.split(/\\s+/));
+        const analysisResult = analyzer.getSentiment(sentence.split(/\s+/));
         let sentiment = 'neutral';
         if (analysisResult > 0) sentiment = 'positive';
         else if (analysisResult < 0) sentiment = 'negative';
