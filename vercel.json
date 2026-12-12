@@ -1,0 +1,37 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "giftlink-frontend": {
+      "root": "giftlink-frontend",
+      "framework": "create-react-app",
+      "rewrites": [
+        {
+          "source": "/(.*)",
+          "destination": "/index.html"
+        }
+      ]
+    },
+    "giftlink-backend": {
+      "root": "giftlink-backend",
+      "framework": "express"
+    },
+    "sentiment": {
+      "root": "sentiment",
+      "framework": "express"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "giftlink-backend"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "giftlink-frontend"
+      }
+    }
+  ]
+}
