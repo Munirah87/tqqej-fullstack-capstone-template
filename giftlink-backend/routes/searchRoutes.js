@@ -5,7 +5,7 @@ const connectToDatabase = require('../models/db');
 router.get('/', async (req, res, next) => {
     try {
         const db = await connectToDatabase();
-        const collection = db.collection('gifts');
+        const collection = db.collection('inserted_items');
         const query = {};
 
         if (req.query.name && req.query.name.trim()) {
