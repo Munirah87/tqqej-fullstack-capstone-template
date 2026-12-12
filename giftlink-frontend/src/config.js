@@ -1,6 +1,6 @@
 const config = {
-  backendUrl: process.env.REACT_APP_BACKEND_URL,
+  // API requests use the same Vercel domain; /api is routed to giftlink-backend.
+  backendUrl: '',
 };
 
-console.log(`backendUrl in config.js: ${config.backendUrl}`)
-export {config as urlConfig}
+export { config as urlConfig };
